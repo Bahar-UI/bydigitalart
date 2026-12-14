@@ -79,6 +79,8 @@
     $$(".text-choice").forEach(btn=>btn.setAttribute("aria-label",materialNames[btn.dataset.materialChoice][language]));
     $("#carousel-back").setAttribute("aria-label",t("Scroll artworks backward","رفتن به آثار قبلی"));
     $("#carousel-forward").setAttribute("aria-label",t("Scroll artworks forward","رفتن به آثار بعدی"));
+    const removeButton=$("#remove-second"),removeLabel=t("Remove second artwork","حذف اثر دوم");
+    removeButton.setAttribute("aria-label",removeLabel);removeButton.title=removeLabel;
     updateAll();
   }
   function visibleArt(){return activeOrientation==="all"?art:art.filter(item=>orientationFor(item)===activeOrientation);}
@@ -145,7 +147,7 @@
   }
   async function paintLayer(index){
     const placement=placements[index],layer=layers[index];
-    if(index===1&&!placement.isAdded){layer.hidden=true;return;}
+    if(index===1&&!placement.isAdded){layer.hidden=true;$("#remove-second").hidden=true;return;}
     layer.hidden=false;
     const item=art[placement.artId],surface=$(".art-surface",layer),image=$("img",surface);
     surface.dataset.frame=placement.frame;surface.dataset.material=placement.material;
@@ -155,6 +157,7 @@
     const position=clampPosition(placement,index,box);placement.x=position.x;placement.y=position.y;
     layer.style.left=placement.x+"%";layer.style.top=placement.y+"%";
     layer.style.width=box.outerW+"px";layer.style.height=box.outerH+"px";
+    if(index===1){const close=$("#remove-second");close.hidden=false;close.style.left=`calc(${placement.x}% + ${box.outerW/2-17}px)`;close.style.top=`calc(${placement.y}% - ${box.outerH/2-17}px)`;}
     layer.setAttribute("aria-label",t("Artwork "+(index+1)+": "+item.en+". Drag to move; use arrow keys to position.","اثر "+(index+1)+": "+item.fa+"؛ برای جابه‌جایی بکشید یا از کلیدهای جهت استفاده کنید."));
     layer.setAttribute("aria-pressed",String(index===activeSlot));
     try{

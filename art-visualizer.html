@@ -10,7 +10,7 @@
   <link rel="preload" as="image" href="assets/visualizer-v2/rooms/living.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/image-053.png" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/visualizer-v2/visualizer.css?v=consultation-channels-2">
+  <link rel="stylesheet" href="assets/visualizer-v2/visualizer.css?v=second-art-close-1">
 </head>
 <body>
   <header>
@@ -63,6 +63,7 @@
               <div class="art-surface" data-frame="dark" data-material="canvas"><img alt="" draggable="false"></div>
               <span class="resize-mark" aria-hidden="true"></span>
             </div>
+            <button type="button" class="remove-artwork" id="remove-second" aria-label="Remove second artwork" title="Remove second artwork" hidden><span aria-hidden="true">×</span></button>
             <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
             <div class="scene-loader" id="scene-loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span data-en="Loading image…" data-fa="در حال بارگذاری تصویر…">Loading image…</span></div>
           </div>
@@ -80,7 +81,7 @@
           <div class="slot-tools" role="group" aria-label="Choose artwork placement">
             <button type="button" class="slot-button is-active" data-active-slot="0" aria-pressed="true"><span data-en="Artwork One" data-fa="اثر اول">Artwork One</span></button>
             <button type="button" class="slot-button" id="add-second" aria-pressed="false"><span data-en="Add Second Artwork" data-fa="افزودن اثر دوم">Add Second Artwork</span></button>
-            <button type="button" class="slot-button remove-slot" id="remove-second" hidden><span data-en="Remove second" data-fa="حذف اثر دوم">Remove second</span></button>
+            
           </div>
           <div class="artwork-carousel" id="artwork-carousel" tabindex="0" aria-label="Original artworks, scroll horizontally">
             <div class="carousel-track" id="carousel-track"></div>
@@ -200,6 +201,6 @@
     </form>
   </dialog>
 
-  <script src="assets/visualizer-v2/visualizer.js?v=free-placement-1" defer></script>
+  <script src="assets/visualizer-v2/visualizer.js?v=second-art-close-1" defer></script>
 </body>
 </html>

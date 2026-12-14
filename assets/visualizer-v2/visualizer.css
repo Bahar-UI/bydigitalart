@@ -6,6 +6,10 @@ body{margin:0;background:var(--forest);color:var(--ink);font:400 15px/1.55 Inter
 button,input,textarea{font:inherit}
 button{color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.art-layer:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.remove-artwork{position:absolute;z-index:8;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--gold-light);border-radius:50%;background:rgba(22,48,44,.96);color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer;transform:translate(-50%,-50%);box-shadow:0 3px 12px rgba(0,0,0,.4);touch-action:manipulation}
+.remove-artwork:hover{background:#294b43;color:var(--gold-light)}
+.remove-artwork:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.remove-artwork[hidden]{display:none!important}
 .navbar{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;min-height:88px;padding:0 clamp(18px,4vw,64px);background:#16302c;border-bottom:1px solid rgba(212,175,106,.22)}
 .logo img{display:block;width:auto;height:36px}
 .nav-links{display:flex;align-items:center;gap:12px;list-style:none;padding:0;margin:0}
