@@ -139,10 +139,9 @@
     return {w,h,outerW,outerH};
   }
   function clampPosition(placement,index,box){
-    const bounds=activeRoom==="office"?{left:.28,right:.9,top:.05,bottom:.65}:activeRoom==="bedroom"?{left:.13,right:.96,top:.04,bottom:.59}:{left:.28,right:.96,top:.04,bottom:.51};
-    if(activeRoom==="upload")return {x:Math.min(1-box.outerW/(2*scene.clientWidth),Math.max(box.outerW/(2*scene.clientWidth),placement.x/100))*100,y:Math.min(1-box.outerH/(2*scene.clientHeight),Math.max(box.outerH/(2*scene.clientHeight),placement.y/100))*100};
     const dx=box.outerW/(2*scene.clientWidth),dy=box.outerH/(2*scene.clientHeight);
-    return {x:Math.min(bounds.right-dx,Math.max(bounds.left+dx,placement.x/100))*100,y:Math.min(bounds.bottom-dy,Math.max(bounds.top+dy,placement.y/100))*100};
+    // Keep the entire artwork inside the preview while allowing free placement across every room.
+    return {x:Math.min(1-dx,Math.max(dx,placement.x/100))*100,y:Math.min(1-dy,Math.max(dy,placement.y/100))*100};
   }
   async function paintLayer(index){
     const placement=placements[index],layer=layers[index];
