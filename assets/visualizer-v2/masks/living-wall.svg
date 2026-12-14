@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1100" viewBox="0 0 1100 1100">
+  <defs><mask id="wall-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1100">
+    <rect width="1100" height="1100" fill="white"/><path d="M70 0H88V665H70Z
+M173 586 C170 562 187 541 218 539 C249 539 273 556 280 579 L268 590 H245 V628 H212 V590 H190Z
+M287 584 H334 V630 H287Z
+M775 552 Q808 540 847 553 L838 607 Q831 622 811 623 Q790 622 784 606Z
+M82 660H1100V710H82Z" fill="black"/>
+  </mask></defs><path d="M70 0H1100V665H70Z" fill="white" mask="url(#wall-cutouts)"/>
+</svg>

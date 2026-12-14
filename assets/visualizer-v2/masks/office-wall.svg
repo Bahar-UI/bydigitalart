@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1100" viewBox="0 0 1100 1100">
+  <defs><mask id="wall-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="1100">
+    <rect width="1100" height="1100" fill="white"/><path d="M340 920 V900 Q348 876 369 853 L389 828 Q400 812 425 812 H625 Q650 812 664 838 L684 872 Q696 891 701 920Z M777 884 Q805 873 835 883 L844 920 H770Z" fill="black"/>
+  </mask></defs><path d="M150 0H985V920H150Z" fill="white" mask="url(#wall-cutouts)"/>
+</svg>

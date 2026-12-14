@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16302c">
+  <title>Art Visualizer — Bahareh Yazdani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/visualizer-v2/visualizer.css?v=consultation-channels-2">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="logo" href="index.html#top" aria-label="Bahareh Yazdani home"><img src="assets/image-006.png" alt="BY monogram logo" width="59" height="52"></a>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html#top" data-en="Home" data-fa="خانه">Home</a></li>
+        <li><a href="index.html#artworks" data-en="Art Works" data-fa="آثار هنری">Art Works</a></li>
+        <li><a href="index.html#commissions" data-en="Commission" data-fa="سفارش اثر">Commission</a></li>
+        <li><a href="index.html#about" data-en="About" data-fa="درباره من">About</a></li>
+        <li><a href="index.html#contact" data-en="Contact Us" data-fa="ارتباط با من">Contact Us</a></li>
+        <li><a href="art-visualizer.html" aria-current="page" data-en="Art Visualizer" data-fa="تجسم تابلو در فضا">Art Visualizer</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="language-option" type="button" data-language="en" aria-pressed="true" aria-label="English">En</button>
+          <span class="language-divider" aria-hidden="true"></span>
+          <button class="language-option" type="button" data-language="fa" aria-pressed="false" aria-label="فارسی">فا</button>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div>
+        <p class="eyebrow" data-en="A VISUAL CONSULTATION" data-fa="مشاورهٔ بصری">A VISUAL CONSULTATION</p>
+        <h1 data-en="Art Visualizer" data-fa="تجسم تابلو در فضا">Art Visualizer</h1>
+        <h2 class="intro-subtitle" data-en="Experience Art in Your Space" data-fa="هنر در فضای شما">Experience Art in Your Space</h2>
+      </div>
+      <p class="intro-copy" data-en="Explore the relationship between art and architecture. Visualize selected artworks in different interiors and discover their visual harmony, scale, and presentation within your own space before commissioning a piece." data-fa="ارتباط میان اثر هنری و فضای معماری خود را کشف کنید. آثار منتخب را در محیط‌های مختلف تجسم کنید و پیش از ثبت سفارش، تناسب بصری، ابعاد و نحوه ارائه اثر را در فضای مورد نظر خود بررسی کنید.">Explore the relationship between art and architecture. Visualize selected artworks in different interiors and discover their visual harmony, scale, and presentation within your own space before commissioning a piece.</p>
+    </section>
+
+    <section class="workspace" aria-label="Artwork room preview and controls">
+      <div class="preview-column">
+        <section class="preview-panel" aria-label="Live room preview">
+          <div class="preview-topline">
+            <span class="preview-kicker"><span class="live-dot" aria-hidden="true"></span><span data-en="LIVE PREVIEW" data-fa="پیش‌نمایش زنده">LIVE PREVIEW</span></span>
+            <span class="approx-note" data-en="Approximate scale · room not calibrated" data-fa="مقیاس تقریبی · فضا اندازه‌گیری نشده">Approximate scale · room not calibrated</span>
+          </div>
+          <div class="room-scene" id="room-scene" data-room="living" aria-label="Room preview">
+            <img class="room-photo" id="room-photo" src="assets/visualizer-v2/rooms/living.jpg" alt="Contemporary living room" width="1100" height="1100">
+            <canvas class="wall-tint" id="wall-tint" aria-hidden="true"></canvas>
+            <div class="art-layer" id="art-layer-0" data-slot="0" tabindex="0" role="button" aria-label="First artwork placement; drag to move">
+              <div class="art-surface" data-frame="dark" data-material="canvas"><img alt="" draggable="false"></div>
+              <span class="resize-mark" aria-hidden="true"></span>
+            </div>
+            <div class="art-layer secondary-layer" id="art-layer-1" data-slot="1" tabindex="0" role="button" aria-label="Second artwork placement; drag to move" hidden>
+              <div class="art-surface" data-frame="dark" data-material="canvas"><img alt="" draggable="false"></div>
+              <span class="resize-mark" aria-hidden="true"></span>
+            </div>
+            <div class="scene-message" id="scene-message" role="status" aria-live="polite"></div>
+            <div class="scene-loader" id="scene-loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span data-en="Loading image…" data-fa="در حال بارگذاری تصویر…">Loading image…</span></div>
+          </div>
+          <div class="preview-caption">
+            <div><h2 id="active-art-title">The Silhouette Of Authority</h2><p id="active-art-spec">Portrait · 40 × 60 cm · Canvas Print · Dark Wood</p><span id="preview-caption-room" class="room-caption">Living Room</span></div>
+            <button type="button" class="reset-button" id="reset-position"><span class="reset-icon" aria-hidden="true">↺</span><span data-en="Reset position" data-fa="بازنشانی موقعیت">Reset position</span></button>
+          </div>
+        </section>
+
+        <section class="artwork-carousel-section" aria-labelledby="artwork-carousel-title">
+          <div class="section-heading">
+            <div><p class="step-index">03</p><h2 id="artwork-carousel-title" data-en="Select Artwork" data-fa="انتخاب اثر">Select Artwork</h2></div>
+            <div class="carousel-tools"><button class="icon-button" id="carousel-back" type="button" aria-label="Scroll artworks backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="icon-button" id="carousel-forward" type="button" aria-label="Scroll artworks forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+          </div>
+          <div class="slot-tools" role="group" aria-label="Choose artwork placement">
+            <button type="button" class="slot-button is-active" data-active-slot="0" aria-pressed="true"><span data-en="Artwork One" data-fa="اثر اول">Artwork One</span></button>
+            <button type="button" class="slot-button" id="add-second" aria-pressed="false"><span data-en="Add Second Artwork" data-fa="افزودن اثر دوم">Add Second Artwork</span></button>
+            <button type="button" class="slot-button remove-slot" id="remove-second" hidden><span data-en="Remove second" data-fa="حذف اثر دوم">Remove second</span></button>
+          </div>
+          <div class="artwork-carousel" id="artwork-carousel" tabindex="0" aria-label="Original artworks, scroll horizontally">
+            <div class="carousel-track" id="carousel-track"></div>
+          </div>
+          <div class="carousel-scroll-indicator" id="carousel-scroll-indicator" aria-hidden="true"><span id="carousel-scroll-thumb"></span></div>
+          <p class="carousel-status" id="carousel-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <aside class="controls-panel">
+        <div class="controls-heading"><p class="eyebrow" data-en="MAKE IT YOURS" data-fa="نمای دلخواهتان را بسازید">MAKE IT YOURS</p><p data-en="Explore, adjust, and save a consultation preview." data-fa="فضا را انتخاب کنید، تغییر دهید و پیش‌نمایش مشاوره را ذخیره کنید.">Explore, adjust, and save a consultation preview.</p></div>
+
+        <section class="control-section" aria-labelledby="room-heading">
+          <div class="section-heading"><div><p class="step-index">01</p><h2 id="room-heading" data-en="Choose Room" data-fa="انتخاب فضا">Choose Room</h2></div></div>
+          <div class="room-options" role="group" aria-label="Choose room">
+            <button class="room-option" type="button" data-room-choice="office" aria-pressed="false"><img src="assets/visualizer-v2/rooms/office.jpg" alt="" width="140" height="100"><span data-en="Office" data-fa="اتاق کار">Office</span></button>
+            <button class="room-option" type="button" data-room-choice="living" aria-pressed="true"><img src="assets/visualizer-v2/rooms/living.jpg" alt="" width="140" height="100"><span data-en="Living Room" data-fa="اتاق نشیمن">Living Room</span></button>
+            <button class="room-option" type="button" data-room-choice="bedroom" aria-pressed="false"><img src="assets/visualizer-v2/rooms/bedroom.jpg" alt="" width="140" height="100"><span data-en="Bedroom" data-fa="اتاق خواب">Bedroom</span></button>
+          </div>
+          <label class="upload-room-button" for="room-upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span data-en="Upload Your Own Room" data-fa="بارگذاری عکس فضای شما">Upload Your Own Room</span><input id="room-upload" type="file" accept="image/*"></label>
+          <p class="helper-text" data-en="Your photo stays on this device. Wall color is unavailable for uploaded rooms because no wall mask is available." data-fa="تصویر فقط روی دستگاه شما می‌ماند. برای عکس بارگذاری‌شده، به‌دلیل نبود ماسک دقیق دیوار، تغییر رنگ دیوار غیرفعال است.">Your photo stays on this device. Wall color is unavailable for uploaded rooms because no wall mask is available.</p>
+        </section>
+
+        <section class="control-section" aria-labelledby="orientation-heading">
+          <div class="section-heading"><div><p class="step-index">02</p><h2 id="orientation-heading" data-en="Artwork Orientation" data-fa="جهت اثر">Artwork Orientation</h2></div></div>
+          <div class="orientation-options" role="group" aria-label="Filter artworks by orientation">
+            <button class="orientation-option all-artworks-option" type="button" data-orientation="all" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="1"/><rect x="18" y="4" width="10" height="10" rx="1"/><rect x="4" y="18" width="10" height="10" rx="1"/><rect x="18" y="18" width="10" height="10" rx="1"/></svg><span data-en="All Artworks" data-fa="همه آثار">All Artworks</span></button>
+            <button class="orientation-option" type="button" data-orientation="portrait" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="1"/></svg><span data-en="Portrait" data-fa="عمودی">Portrait</span></button>
+            <button class="orientation-option" type="button" data-orientation="landscape" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="16" rx="1"/></svg><span data-en="Landscape" data-fa="افقی">Landscape</span></button>
+            <button class="orientation-option" type="button" data-orientation="square" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="1"/></svg><span data-en="Square" data-fa="مربعی">Square</span></button>
+          </div>
+        </section>
+
+        <section class="control-section" aria-labelledby="dimensions-heading">
+          <div class="section-heading"><div><p class="step-index">04</p><h2 id="dimensions-heading" data-en="Artwork Dimensions" data-fa="ابعاد اثر">Artwork Dimensions</h2></div></div>
+          <div class="dimension-options" role="group" aria-label="Artwork dimensions">
+            <button type="button" class="dimension-option" data-size="small" aria-pressed="false"><span data-en="Small" data-fa="کوچک">Small</span><strong id="dim-small">40 × 60 cm</strong></button>
+            <button type="button" class="dimension-option" data-size="medium" aria-pressed="true"><span data-en="Medium" data-fa="متوسط">Medium</span><strong id="dim-medium">60 × 90 cm</strong></button>
+            <button type="button" class="dimension-option" data-size="large" aria-pressed="false"><span data-en="Large" data-fa="بزرگ">Large</span><strong id="dim-large">80 × 120 cm</strong></button>
+            <button type="button" class="dimension-option" data-size="custom" aria-pressed="false"><span data-en="Custom Size" data-fa="ابعاد سفارشی">Custom Size</span><strong data-en="Set dimensions" data-fa="تعیین ابعاد">Set dimensions</strong></button>
+          </div>
+          <div class="custom-dimensions" id="custom-dimensions" hidden>
+            <label><span data-en="Width (cm)" data-fa="عرض (سانتی‌متر)">Width (cm)</span><input id="custom-width" type="number" min="10" max="300" step="1" inputmode="decimal" value="40"></label>
+            <span class="dimension-times" aria-hidden="true">×</span>
+            <label><span data-en="Height (cm)" data-fa="ارتفاع (سانتی‌متر)">Height (cm)</span><input id="custom-height" type="number" min="10" max="300" step="1" inputmode="decimal" value="60"></label>
+          </div>
+          <p class="helper-text" data-en="Dimensions preserve the original artwork ratio. Preview size is approximate; the room has not been measured." data-fa="تناسب اصلی اثر حفظ می‌شود. اندازهٔ پیش‌نمایش تقریبی است و فضا اندازه‌گیری نشده است.">Dimensions preserve the original artwork ratio. Preview size is approximate; the room has not been measured.</p>
+          <label class="scale-control"><span data-en="Visual Scale" data-fa="مقیاس نمایش">Visual Scale</span><input id="scale-slider" type="range" min="45" max="145" value="100"><output id="scale-output">100%</output></label>
+        </section>
+
+        <section class="control-section" aria-labelledby="material-heading">
+          <div class="section-heading"><div><p class="step-index">05</p><h2 id="material-heading" data-en="Print Material" data-fa="جنس چاپ">Print Material</h2></div></div>
+          <div class="choice-row" role="group" aria-label="Print material">
+            <button class="text-choice" type="button" data-material-choice="canvas" aria-pressed="true"><span data-en="Canvas Print" data-fa="چاپ روی بوم">Canvas Print</span></button>
+            <button class="text-choice" type="button" data-material-choice="paper" aria-pressed="false"><span data-en="Fine Art Paper" data-fa="چاپ روی کاغذ هنری">Fine Art Paper</span></button>
+          </div>
+        </section>
+
+        <section class="control-section" aria-labelledby="frame-heading">
+          <div class="section-heading"><div><p class="step-index">06</p><h2 id="frame-heading" data-en="Frame Style" data-fa="نوع قاب">Frame Style</h2></div></div>
+          <div class="frame-options" role="group" aria-label="Frame style">
+            <button class="frame-option" type="button" data-frame-choice="none" aria-pressed="false"><span class="frame-chip no-frame" aria-hidden="true"></span><span data-en="No Frame" data-fa="بدون قاب">No Frame</span></button>
+            <button class="frame-option" type="button" data-frame-choice="dark" aria-pressed="true"><span class="frame-chip dark" aria-hidden="true"></span><span data-en="Dark Wood" data-fa="چوب تیره">Dark Wood</span></button>
+            <button class="frame-option" type="button" data-frame-choice="gold" aria-pressed="false"><span class="frame-chip gold" aria-hidden="true"></span><span data-en="Antique Gold" data-fa="طلایی آنتیک">Antique Gold</span></button>
+            <button class="frame-option" type="button" data-frame-choice="natural" aria-pressed="false"><span class="frame-chip natural" aria-hidden="true"></span><span data-en="Natural Wood" data-fa="چوب طبیعی">Natural Wood</span></button>
+          </div>
+        </section>
+
+        <section class="control-section" aria-labelledby="wall-heading">
+          <div class="section-heading"><div><p class="step-index">07</p><h2 id="wall-heading" data-en="Wall Color" data-fa="رنگ دیوار">Wall Color</h2></div></div>
+          <div class="wall-options" role="group" aria-label="Wall color">
+            <button class="wall-swatch" type="button" data-wall-color="#e8e1d4" aria-label="Warm White" title="Warm White" style="--swatch:#e8e1d4" aria-pressed="true"></button>
+            <button class="wall-swatch" type="button" data-wall-color="#c5b29a" aria-label="Beige" title="Beige" style="--swatch:#c5b29a" aria-pressed="false"></button>
+            <button class="wall-swatch" type="button" data-wall-color="#b9bdba" aria-label="Light Grey" title="Light Grey" style="--swatch:#b9bdba" aria-pressed="false"></button>
+            <button class="wall-swatch" type="button" data-wall-color="#34544b" aria-label="Forest Green" title="Forest Green" style="--swatch:#34544b" aria-pressed="false"></button>
+            <button class="wall-swatch" type="button" data-wall-color="#41413f" aria-label="Charcoal" title="Charcoal" style="--swatch:#41413f" aria-pressed="false"></button>
+            <label class="custom-color"><span data-en="Custom Color" data-fa="رنگ دلخواه">Custom Color</span><input type="color" id="custom-wall-color" value="#e8e1d4" aria-label="Choose custom wall color"></label>
+          </div>
+          <p class="helper-text wall-note" id="wall-note" data-en="Color is applied to the masked wall surface only." data-fa="رنگ فقط روی سطح ماسک‌شدهٔ دیوار اعمال می‌شود.">Color is applied to the masked wall surface only.</p>
+        </section>
+
+        <div class="final-actions">
+          <button class="secondary-action" id="download-preview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3"/></svg><span data-en="Download Preview" data-fa="دانلود پیش‌نمایش">Download Preview</span></button>
+          <button class="primary-action" id="open-consultation" type="button"><span data-en="Request Art Consultation" data-fa="درخواست مشاوره و سفارش اثر">Request Art Consultation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </aside>
+    </section>
+
+    <p class="page-footer" data-en="A visual guide for art consultation. Artwork remains original and unaltered." data-fa="راهنمای بصری برای مشاورهٔ هنری. آثار اصلی بدون تغییر باقی می‌مانند.">A visual guide for art consultation. Artwork remains original and unaltered.</p>
+  </main>
+
+  <dialog class="consultation-dialog" id="consultation-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+    <p class="eyebrow" data-en="PERSONAL ART CONSULTATION" data-fa="مشاورهٔ هنری">PERSONAL ART CONSULTATION</p>
+    <h2 data-en="Your room and artwork" data-fa="فضا و اثر انتخابی شما">Your room and artwork</h2>
+    <p class="dialog-note" data-en="Your details stay on this device until you choose a destination. The message is sent only after you confirm in WhatsApp or your email app." data-fa="اطلاعات تا زمان انتخاب مقصد روی همین دستگاه می‌ماند. پیام فقط پس از تأیید شما در واتساپ یا برنامهٔ ایمیل ارسال می‌شود.">Your details stay on this device until you choose a destination. The message is sent only after you confirm in WhatsApp or your email app.</p>
+    <form id="consultation-form">
+      <div class="form-grid">
+        <label><span data-en="Your name" data-fa="نام شما">Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span data-en="Email address" data-fa="نشانی ایمیل">Email address</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="notes-label"><span data-en="Additional notes" data-fa="توضیحات تکمیلی">Additional notes</span><textarea name="notes" rows="3"></textarea></label>
+      <div class="consultation-summary" id="consultation-summary"></div>
+      <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      <p class="consultation-send-note" data-en="Download the preview to attach it manually. The image is not attached automatically." data-fa="پیش‌نمایش را دانلود کنید و دستی پیوست کنید؛ تصویر به‌طور خودکار ضمیمه نمی‌شود.">Download the preview to attach it manually. The image is not attached automatically.</p>
+      <div class="dialog-actions">
+        <div class="dialog-action-row">
+          <button class="secondary-action" id="download-inquiry-preview" type="button"><span data-en="Download Preview to Attach" data-fa="دانلود پیش‌نمایش برای پیوست">Download Preview to Attach</span></button>
+          <button class="primary-action" type="submit"><span data-en="Continue to Send Options" data-fa="ادامه و انتخاب روش ارسال">Continue to Send Options</span></button>
+        </div>
+        <div class="consultation-destinations" id="consultation-destinations" hidden>
+          <p data-en="Choose where to send your request. Review the draft and press Send in the app that opens." data-fa="مقصد درخواست را انتخاب کنید. پیش‌نویس را بررسی و در برنامهٔ بازشده دکمهٔ ارسال را بزنید.">Choose where to send your request. Review the draft and press Send in the app that opens.</p>
+          <button class="secondary-action" id="send-whatsapp" type="button"><span data-en="Continue with WhatsApp" data-fa="ادامه با واتساپ">Continue with WhatsApp</span></button>
+          <button class="secondary-action" id="send-email" type="button"><span data-en="Continue with Email" data-fa="ادامه با ایمیل">Continue with Email</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/visualizer-v2/visualizer.js?v=consultation-destination-flow-1" defer></script>
+</body>
+</html>
