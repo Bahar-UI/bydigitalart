@@ -7,6 +7,8 @@
   <title>Art Visualizer — Bahareh Yazdani</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/visualizer-v2/rooms/living.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/image-053.png" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/visualizer-v2/visualizer.css?v=consultation-channels-2">
 </head>
@@ -51,7 +53,7 @@
             <span class="approx-note" data-en="Approximate scale · room not calibrated" data-fa="مقیاس تقریبی · فضا اندازه‌گیری نشده">Approximate scale · room not calibrated</span>
           </div>
           <div class="room-scene" id="room-scene" data-room="living" aria-label="Room preview">
-            <img class="room-photo" id="room-photo" src="assets/visualizer-v2/rooms/living.jpg" alt="Contemporary living room" width="1100" height="1100">
+            <img class="room-photo" id="room-photo" src="assets/visualizer-v2/rooms/living.jpg" alt="Contemporary living room" width="1100" height="1100" fetchpriority="high" decoding="async">
             <canvas class="wall-tint" id="wall-tint" aria-hidden="true"></canvas>
             <div class="art-layer" id="art-layer-0" data-slot="0" tabindex="0" role="button" aria-label="First artwork placement; drag to move">
               <div class="art-surface" data-frame="dark" data-material="canvas"><img alt="" draggable="false"></div>
