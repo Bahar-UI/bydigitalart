@@ -157,7 +157,7 @@
     const position=clampPosition(placement,index,box);placement.x=position.x;placement.y=position.y;
     layer.style.left=placement.x+"%";layer.style.top=placement.y+"%";
     layer.style.width=box.outerW+"px";layer.style.height=box.outerH+"px";
-    if(index===1){const close=$("#remove-second");close.hidden=false;close.style.left=`calc(${placement.x}% + ${box.outerW/2-17}px)`;close.style.top=`calc(${placement.y}% - ${box.outerH/2-17}px)`;}
+    if(index===1){const close=$("#remove-second");close.hidden=false;close.style.left=`calc(${placement.x}% + ${box.outerW/2-12}px)`;close.style.top=`calc(${placement.y}% - ${box.outerH/2-12}px)`;}
     layer.setAttribute("aria-label",t("Artwork "+(index+1)+": "+item.en+". Drag to move; use arrow keys to position.","اثر "+(index+1)+": "+item.fa+"؛ برای جابه‌جایی بکشید یا از کلیدهای جهت استفاده کنید."));
     layer.setAttribute("aria-pressed",String(index===activeSlot));
     try{
